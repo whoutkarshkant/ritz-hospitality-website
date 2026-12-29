@@ -468,3 +468,12 @@ footer small{letter-spacing:.14em;font-size:.72rem;color:var(--muted)}
 .cal-legend .dot{width:12px;height:12px;border-radius:2px;display:inline-block;border:1px solid rgba(29,58,42,.35)}
 .cal-legend .dot.booked{background:rgba(29,58,42,.25);margin-left:14px}
 .cal-note{font-size:13px;opacity:.75;margin:4px 0 0}
+
+/* calendar responsive fix: never wider than its card, any screen */
+.cal{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden}
+.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(2px,1vw,5px)}
+.cal-grid .day{box-sizing:border-box;width:100%;min-width:0;padding:0;font-size:clamp(12px,3.4vw,15px)}
+.cal-grid .dow{font-size:clamp(9px,2.6vw,11px);min-width:0;overflow:hidden}
+.cal-head b{font-size:clamp(15px,4.2vw,19px);text-align:center;min-width:0}
+.cal-legend,.cal-note{flex-wrap:wrap}
+@media(max-width:420px){.cal{padding:12px 10px}.cal-head button{width:36px;height:36px}}

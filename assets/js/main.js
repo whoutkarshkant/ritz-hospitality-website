@@ -200,7 +200,7 @@
       var date=new Date(view.getFullYear(),view.getMonth(),d), key=iso(date);
       var cls='day', dis='';
       if(date<today){cls+=' past';dis=' disabled';}
-      else if(blocked.has(key)){cls+=' booked';dis=' disabled aria-label="'+key+' booked"';}
+      else if(blocked.has(key)){cls+=' booked';dis=' aria-label="'+key+' booked night"';}
       if(ci.value===key||co.value===key) cls+=' sel';
       else if(ci.value&&co.value&&key>ci.value&&key<co.value) cls+=' range';
       h+='<button type="button" class="'+cls+'" data-date="'+key+'"'+dis+'>'+d+'</button>';
@@ -210,6 +210,10 @@
   grid.addEventListener('click',function(e){
     var b=e.target.closest('button.day'); if(!b||b.disabled) return;
     var key=b.getAttribute('data-date');
+    /* a booked date is a booked NIGHT: it can still be a check-out morning */
+    if(blocked.has(key)&&(!ci.value||co.value||key<=ci.value)){
+      note.textContent='That night is booked — choose a free night for check-in.'; return;
+    }
     if(!ci.value||(ci.value&&co.value)||key<=ci.value){ci.value=key;co.value='';}
     else{
       var d=new Date(ci.value+'T00:00:00'), end=new Date(key+'T00:00:00'), clash=false;
