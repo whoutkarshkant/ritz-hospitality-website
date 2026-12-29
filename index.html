@@ -273,6 +273,12 @@
           <a href="https://wa.me/919003494677?text=RITZ%20%E2%80%94%20enquiry%20for%20Ritz%20Villa%2C%20Gomti%20Nagar.%20Please%20let%20me%20know%20availability%20and%20the%20rate%20for%20my%20dates.">Message us on WhatsApp</a></p>
       </div>
       <form id="enqForm" novalidate>
+      <div class="cal" id="cal" aria-label="Ritz Villa availability calendar">
+        <div class="cal-head"><button type="button" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle">Availability</b><button type="button" id="calNext" aria-label="Next month">›</button></div>
+        <div class="cal-grid" id="calGrid"><p class="cal-note">Loading available nights…</p></div>
+        <p class="cal-legend"><span class="dot free"></span>Available <span class="dot booked"></span>Booked</p>
+        <p class="cal-note" id="calNote">Tap a free night for check-in, then your check-out morning. Availability is confirmed personally when you enquire.</p>
+      </div>
         <div class="form-grid">
           <div class="field"><label for="checkin">Check-in</label><input type="date" id="checkin" required></div>
           <div class="field"><label for="checkout">Check-out</label><input type="date" id="checkout" required></div>

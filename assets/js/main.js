@@ -177,3 +177,57 @@
     if(e.key==='Escape' && lb.classList.contains('lb-fallback')) closeLb();
   });
 })();
+
+/* availability calendar: blocked nights from /api/availability (Airbnb iCal) */
+(function(){
+  var grid=document.getElementById('calGrid'); if(!grid) return;
+  var title=document.getElementById('calTitle'), prev=document.getElementById('calPrev'),
+      next=document.getElementById('calNext'), note=document.getElementById('calNote'),
+      ci=document.getElementById('checkin'), co=document.getElementById('checkout');
+  var blocked=new Set(), view=new Date(); view.setDate(1);
+  var today=new Date(); today.setHours(0,0,0,0);
+  var maxView=new Date(today.getFullYear(),today.getMonth()+11,1);
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function render(){
+    title.textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+    prev.disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+    next.disabled=view>=maxView;
+    var first=new Date(view.getFullYear(),view.getMonth(),1);
+    var startDow=(first.getDay()+6)%7, days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    var h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d){return '<span class="dow">'+d+'</span>';}).join('');
+    for(var i=0;i<startDow;i++) h+='<span></span>';
+    for(var d=1;d<=days;d++){
+      var date=new Date(view.getFullYear(),view.getMonth(),d), key=iso(date);
+      var cls='day', dis='';
+      if(date<today){cls+=' past';dis=' disabled';}
+      else if(blocked.has(key)){cls+=' booked';dis=' disabled aria-label="'+key+' booked"';}
+      if(ci.value===key||co.value===key) cls+=' sel';
+      else if(ci.value&&co.value&&key>ci.value&&key<co.value) cls+=' range';
+      h+='<button type="button" class="'+cls+'" data-date="'+key+'"'+dis+'>'+d+'</button>';
+    }
+    grid.innerHTML=h;
+  }
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('button.day'); if(!b||b.disabled) return;
+    var key=b.getAttribute('data-date');
+    if(!ci.value||(ci.value&&co.value)||key<=ci.value){ci.value=key;co.value='';}
+    else{
+      var d=new Date(ci.value+'T00:00:00'), end=new Date(key+'T00:00:00'), clash=false;
+      while(d<end){ if(blocked.has(iso(d))){clash=true;break;} d.setDate(d.getDate()+1); }
+      if(clash){note.textContent='Those dates include a booked night — please choose a free stretch.';ci.value=key;co.value='';}
+      else co.value=key;
+    }
+    ci.dispatchEvent(new Event('change')); co.dispatchEvent(new Event('change'));
+    render();
+  });
+  prev.addEventListener('click',function(){view.setMonth(view.getMonth()-1);render();});
+  next.addEventListener('click',function(){view.setMonth(view.getMonth()+1);render();});
+  fetch('/api/availability').then(function(r){return r.json();}).then(function(data){
+    (data.blocked||[]).forEach(function(r){
+      var d=new Date(r.start+'T00:00:00'), end=new Date(r.end+'T00:00:00');
+      while(d<end){blocked.add(iso(d));d.setDate(d.getDate()+1);}
+    });
+    render();
+  }).catch(function(){grid.innerHTML='<p class="cal-note">Calendar could not load — choose dates below and we will confirm personally.</p>';});
+  render();
+})();

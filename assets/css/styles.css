@@ -448,3 +448,23 @@ footer small{letter-spacing:.14em;font-size:.72rem;color:var(--muted)}
   footer{padding:56px 0 120px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav,.nav-in,.brand,.brand img,.brand b,.brand small,.nav-links a,nav .btn,.g-grid img,.menu-btn span,.to-top,.to-top.is-visible.is-idle{transition:none}.to-top,.to-top.is-visible.is-idle{transform:none}}
+
+/* availability calendar */
+.cal{border:1px solid rgba(176,141,79,.45);border-radius:4px;padding:16px;margin-bottom:18px;background:rgba(255,255,255,.35)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head b{font-family:var(--serif,serif);letter-spacing:.04em;color:var(--green,#1d3a2a)}
+.cal-head button{width:40px;height:40px;border:1px solid rgba(176,141,79,.6);background:transparent;border-radius:3px;font-size:20px;color:var(--green,#1d3a2a);cursor:pointer}
+.cal-head button:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-grid .dow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;padding:4px 0}
+.cal-grid .day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:3px;font-size:14px;border:1px solid transparent;background:transparent;color:inherit;font-family:inherit}
+.cal-grid button.day{cursor:pointer;border-color:rgba(29,58,42,.18)}
+.cal-grid button.day:hover{border-color:#b08d4f}
+.cal-grid .day.booked{opacity:.38;text-decoration:line-through;background:rgba(29,58,42,.07)}
+.cal-grid .day.past{opacity:.3}
+.cal-grid .day.sel{background:#1d3a2a;color:#f7f2e7}
+.cal-grid .day.range{background:rgba(176,141,79,.28)}
+.cal-legend{display:flex;gap:8px;align-items:center;font-size:13px;margin:12px 0 4px}
+.cal-legend .dot{width:12px;height:12px;border-radius:2px;display:inline-block;border:1px solid rgba(29,58,42,.35)}
+.cal-legend .dot.booked{background:rgba(29,58,42,.25);margin-left:14px}
+.cal-note{font-size:13px;opacity:.75;margin:4px 0 0}
