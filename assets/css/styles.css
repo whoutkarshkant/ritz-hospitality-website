@@ -156,7 +156,9 @@ nav .btn:hover{background:var(--green-soft);color:var(--cream)}
   font-family:var(--display);letter-spacing:.3em;text-transform:uppercase;font-size:.62rem;padding:9px 14px 9px 17px;border:1px solid var(--gold-line);border-radius:var(--radius);box-shadow:0 6px 16px rgba(6,20,15,.25)}
 .prop-body{padding:clamp(28px,4.5vw,52px);display:flex;flex-direction:column;justify-content:center}
 .prop-body h3{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:.06em;color:var(--green)}
-.prop-loc{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;color:var(--gold);font-weight:500;margin:10px 0 16px}
+.prop-loc{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;color:var(--gold);font-weight:500;margin:10px 0 14px}
+.guest-fav{align-self:flex-start;max-width:100%;box-sizing:border-box;margin:0 0 16px;padding:8px 14px;border:1px solid var(--gold-line);border-radius:999px;background:var(--paper);color:var(--green);font-family:var(--serif);font-size:1rem;font-weight:600;line-height:1.35;text-align:center}
+.guest-fav span{color:var(--gold);font-weight:400}
 .prop-body p.desc{color:var(--muted);margin:0 0 8px}
 .prop-specs{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--gold-line);margin:24px 0 28px}
 .prop-specs div{padding:16px 6px;text-align:center;border-left:1px solid var(--gold-line)}
